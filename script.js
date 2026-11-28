@@ -224,7 +224,7 @@ const defaultReviews = [
 ];
 
 const SHEET_ID = "1oqh94Etr91GElJkCqFUZW7r1OY1AF24iIui42LP5iE4";
-const SHEET_URL = `https://google.com{SHEET_ID}/gviz/tq?tqx=out:json&headers=1`;
+const SHEET_URL = "https://docs.google.com/spreadsheets/d/1oqh94Etr91GElJkCqFUZW7r1OY1AF24iIui42LP5iE4/gviz/tq?tqx=out:json&headers=1";
 
 let allReviewCards = [...defaultReviews];
 let visibleCount = 3;
@@ -344,4 +344,9 @@ document.querySelectorAll('form[action*="formspree.io"]').forEach(form => {
         }
     });
 });
+
+const revForm = document.getElementById("googleReviewForm");
+if (revForm) {
+    revForm.action = "https://docs.google.com/forms/d/e/1FAIpQLSclKxOi4v2vw_OlUjAjmt1bdv6oPj39TSZLMFLMPnY8JxfD6Q/viewform?usp=header";
+}
 
