@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OdMongi Tours | Authentic Mongolia Travel & Festivals</title>
+    <title>OdMongi Tours | Authentic Mongolia Travel & Festivals</title>
+    <link rel="icon" type="image/webp" href="images/logo.webp">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+      <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="images/logo.webp" alt="OdMongi Tours Logo">
+                <div class="logo-text">OdMongi<span>Tours</span></div>
+            </a>
+                        <nav>
+                <a href="#tours">Classic Tours</a>
+                <a href="#festivals">Festivals</a>
+                <a href="about.html">About Us</a>
+                <a href="#contact">Contact & Book</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+            <div class="hero-slider">
+        <div class="slide active" style="background-image: url('images/cover1.webp');"></div>
+        <div class="slide" style="background-image: url('images/cover2.webp');"></div>
+        <div class="slide" style="background-image: url('images/cover3.webp');"></div>
+        <div class="slide" style="background-image: url('images/cover4.webp');"></div>
+        <div class="slide" style="background-image: url('images/cover5.webp');"></div>
+        <div class="slide" style="background-image: url('images/cover6.webp');"></div>
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <h1>Discover Authentic Mongolia</h1>
+            <p>Unforgettable adventures across Ulaanbaatar, the Gobi Desert, Khuvsgul Lake, Altai Mountains, and nomadic festivals.</p>
+            <a href="#tours" class="btn">Explore Our 9 Tours</a>
+        </div>
+
+        <button class="slider-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="slider-btn next" onclick="changeSlide(1)">&#10095;</button>
+
+        <div class="slider-dots">
+            <span class="dot active" onclick="goToSlide(0)"></span>
+            <span class="dot" onclick="goToSlide(1)"></span>
+            <span class="dot" onclick="goToSlide(2)"></span>
+            <span class="dot" onclick="goToSlide(3)"></span>
+            <span class="dot" onclick="goToSlide(4)"></span>
+            <span class="dot" onclick="goToSlide(5)"></span>
+        </div>
+    </div>
+
+        <section id="tours">
+        <div class="section-title">
+            <h2>Signature Mongolia Tours</h2>
+            <p>From 1-day city highlights to 21-day grand cross-country expeditions</p>
+        </div>
+        <div class="grid">
+            <!-- 1. Ulaanbaatar 1 Day -->
+            <div class="card">
+                <div>
+                    <div class="card-img" style="background-image: url('images/ub.webp');"></div>
+                    <div class="card-body">
+                        <span class="badge">1 Day</span>
+                        <h3>Ulaanbaatar City Tour</h3>
+                        <p>Discover Mongolia's vibrant capital: Sukhbaatar Square, Gandan Monastery, Chinggis Khaan Museum, and Zaisan Hill.</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button onclick="openModal('ub1')" class="card-btn card-btn-outline">View Itinerary</button>
+                    <a href="https://wa.me/97689063468?text=." target="_blank" class="card-btn">Inquire on WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- 2. Terelj 2 Days -->
+            <div class="card">
+                <div>
+                    <div class="card-img" style="background-image: url('images/terelj.webp');"></div>
+                    <div class="card-body">
+                        <span class="badge">2 Days</span>
+                        <h3>Gorkhi-Terelj National Park</h3>
+                        <p>Explore dramatic granite rock formations, Turtle Rock, Aryabal Meditation Temple, and horse riding near Ulaanbaatar.</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button onclick="openModal('terelj')" class="card-btn card-btn-outline">View Itinerary</button>
+                    <a href="https://wa.me/97689063468?text=." target="_blank" class="card-btn">Inquire on WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- 3. Hustai 2 Days -->
+            <div class="card">
+                <div>
+                    <div class="card-img" style="background-image: url('images/hustai.webp');"></div>
+                    <div class="card-body">
+                        <span class="badge">2 Days • Nomadic Homestay</span>
+                        <h3>Hustai National Park</h3>
+                        <p>Spot the rare wild Przewalski's horses (Takhi) in their natural habitat and enjoy an overnight stay with a nomadic family.</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button onclick="openModal('hustai')" class="card-btn card-btn-outline">View Itinerary</button>
+                    <a href="https://wa.me/97689063468?text=." target="_blank" class="card-btn">Inquire on WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- 4. Gobi 6 Days -->
+            <div class="card">
+                <div>
+                    <div class="card-img" style="background-image: url('images/gobi6.webp');"></div>
+                    <div class="card-body">
+                        <span class="badge">6 Days</span>
+                        <h3>Classic Gobi Desert</h3>
+                        <p>Journey through the towering Khongor Sand Dunes, dramatic Flaming Cliffs (Bayanzag), and the ice-filled Yol Valley gorge.</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button onclick="openModal('gobi6')" class="card-btn card-btn-outline">View Itinerary</button>
+                    <a href="https://wa.me/97689063468?text=." target="_blank" class="card-btn">Inquire on WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- 5. Khangai 7 Days -->
+            <div class="card">
+                <div>
+                    <div class="card-img" style="background-image: url('images/khangai7.webp');"></div>
+                    <div class="card-body">
+                        <span class="badge">7 Days</span>
+                        <h3>Central Mongolia & Khangai</h3>
+                        <p>Discover ancient Karakorum, Erdene Zuu Monastery, Orkhon Waterfall, lush mountain valleys, and natural hot springs.</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button onclick="openModal('khangai7')" class="card-btn card-btn-outline">View Itinerary</button>
+                    <a href="https://wa.me/97689063468?text=." target="_blank" class="card-btn">Inquire on WhatsApp</a>
+                </div>
+            </div>
+            <!-- 6. Altai Tavan Bogd 7 Days -->
+            <div class="card">
+                <div>
+                    <div class="card-img" style="background-image: url('images/altai7.webp');"></div>
+                    <div class="card-body">
+                        <span class="badge">7 Days • Domestic Flights Included</span>
+                        <h3>Altai Tavan Bogd Expedition</h3>
+                        <p>Fly to Western Mongolia to trek among snow-capped glaciers, turquoise alpine lakes, and meet Kazakh eagle hunter families.</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button onclick="openModal('altai7')" class="card-btn card-btn-outline">View Itinerary</button>
+                    <a href="https://wa.me/97689063468?text=." target="_blank" class="card-btn">Inquire on WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- 7. Khuvsgul 12 Days -->
+            <div class="card">
+                <div>
+                    <div class="card-img" style="background-image: url('images/khuvsgul12.webp');"></div>
+                    <div class="card-body">
+                        <span class="badge">12 Days</span>
+                        <h3>Khuvsgul Lake & Northern Taiga</h3>
+                        <p>Travel north to the "Blue Pearl of Mongolia," surrounded by pristine pine forests, extinct volcanoes, and reindeer herding traditions.</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button onclick="openModal('khuvsgul12')" class="card-btn card-btn-outline">View Itinerary</button>
+                    <a href="https://wa.me/97689063468?text=." target="_blank" class="card-btn">Inquire on WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- 8. Gobi & Khangai 12 Days -->
+            <div class="card">
+                <div>
+                    <div class="card-img" style="background-image: url('images/gobikhangai12.webp');"></div>
+                    <div class="card-body">
+                        <span class="badge">12 Days</span>
+                        <h3>Gobi Desert & Khangai Loop</h3>
+                        <p>The best of both worlds: transition from golden desert dunes and camel treks to the green steppes and waterfalls of Central Mongolia.</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button onclick="openModal('gobikhangai12')" class="card-btn card-btn-outline">View Itinerary</button>
+                    <a href="https://wa.me/97689063468?text=." target="_blank" class="card-btn">Inquire on WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- 9. Grand Tour 21 Days -->
+            <div class="card">
+                <div>
+                    <div class="card-img" style="background-image: url('images/grand21.webp');"></div>
+                    <div class="card-body">
+                        <span class="badge">21 Days • Grand Expedition</span>
+                        <h3>Gobi, Khangai & Khuvsgul Grand Tour</h3>
+                        <p>Our ultimate 3-week overland journey covering southern deserts, central historical heartlands, and the crystal waters of Lake Khuvsgul.</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button onclick="openModal('grand21')" class="card-btn card-btn-outline">View Itinerary</button>
+                    <a href="https://wa.me/97689063468?text=." target="_blank" class="card-btn">Inquire on WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FESTIVALS (2x2 Grid with Images) -->
+    <div class="festival-bg">
+        <section id="festivals">
+            <div class="section-title">
+                <h2>Cultural & Wildlife Festival Tours</h2>
+                <p>Experience Mongolia's living heritage and rare seasonal wildlife events</p>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <div>
+                        <div class="card-img" style="background-image: url('images/eagle.webp');"></div>
+                        <div class="card-body">
+                            <span class="badge badge-fest">Autumn Event</span>
+                            <h3>Golden Eagle Festival</h3>
+                            <p>Witness Kazakh eagle hunters showcase centuries-old falconry skills, traditional dress, and horseback games in the Altai Mountains.</p>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button onclick="openModal('eagle')" class="card-btn card-btn-outline">View Details</button>
+                        <a href="https://wa.me/97689063468?text=." target="_blank" class="card-btn">Inquire Now</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="card-img" style="background-image: url('images/naadam.webp');"></div>
+                        <div class="card-body">
+                            <span class="badge badge-fest">July Event</span>
+                            <h3>Naadam Festival</h3>
+                            <p>Celebrate Mongolia's biggest national holiday featuring the "Three Manly Games": wrestling, horse racing, and archery.</p>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button onclick="openModal('naadam')" class="card-btn card-btn-outline">View Details</button>
+                        <a href="https://wa.me/97689063468?text=." target="_blank" class="card-btn">Inquire Now</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="card-img" style="background-image: url('images/tsagaansar.webp');"></div>
+                        <div class="card-body">
+                            <span class="badge badge-fest">Winter Event</span>
+                            <h3>Tsagaan Sar (Lunar New Year)</h3>
+                            <p>Celebrate the Mongolian Lunar New Year intimately with nomadic families, traditional feasts, and winter hospitality.</p>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button onclick="openModal('tsagaansar')" class="card-btn card-btn-outline">View Details</button>
+                        <a href="https://wa.me/97689063468?text=." target="_blank" class="card-btn">Inquire Now</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <div class="card-img" style="background-image: url('images/crane.webp');"></div>
+                        <div class="card-body">
+                            <span class="badge badge-fest">Wildlife & Nature</span>
+                            <h3>Crane Festival & Birdwatching</h3>
+                            <p>Dedicated birding expeditions to spot White-naped Cranes, Demoiselle Cranes, and migratory birds across Mongolia's wetlands.</p>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button onclick="openModal('crane')" class="card-btn card-btn-outline">View Details</button>
+                        <a href="https://wa.me/97689063468?text=." target="_blank" class="card-btn">Inquire Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+                <!-- TESTIMONIALS / REVIEWS -->
+    <section id="reviews">
+        <div class="section-title">
+            <h2>What Our Travelers Say</h2>
+            <p>Real stories and experiences from guests who explored Mongolia with OdMongi Tours</p>
+        </div>
+
+        <div id="reviewsContainer" class="grid"></div>
+
+        <div style="text-align: center; margin-top: 2.5rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+            <button id="showMoreReviewsBtn" onclick="showMoreReviews()" class="btn" style="background: var(--accent); display: none;">Show More Reviews</button>
+            <button onclick="openReviewModal()" class="btn" style="background: var(--primary);">✎ Write a Review</button>
+        </div>
+    </section>
+
+    <!-- IN-SITE GOOGLE FORM REVIEW MODAL -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeReviewModal()">&times;</span>
+            <h2 style="color: var(--primary); margin-bottom: 0.5rem;">Share Your Experience</h2>
+            <p style="color: var(--gray); margin-bottom: 1.2rem; font-size: 0.95rem;">Thank you for traveling with OdMongi Tours! Your review helps future travelers discover Mongolia.</p>
+            
+            <form id="googleReviewForm" onsubmit="submitGoogleReview(event)">
+                <input type="text" id="revName" placeholder="Your Name *" required>
+                <input type="text" id="revCountry" placeholder="Your Country (e.g., USA, UK, Germany) *" required>
+                <select id="revRating" required>
+                    <option value="5">★★★★★ (5 - Excellent)</option>
+                    <option value="4">★★★★☆ (4 - Very Good)</option>
+                    <option value="3">★★★☆☆ (3 - Good)</option>
+                    <option value="2">★★☆☆☆ (2 - Fair)</option>
+                    <option value="1">★☆☆☆☆ (1 - Poor)</option>
+                </select>
+                <textarea id="revText" rows="4" placeholder="Share your experience with us... *" required></textarea>
+                <button type="submit" id="revSubmitBtn" class="btn" style="width: 100%;">Submit Review</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="section-title">
+            <h2>Plan Your Journey With Us</h2>
+            <p>Contact us directly for custom itineraries, group rates, and departure dates</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+                <p style="margin-bottom: 1.5rem; color: var(--gray);">Have questions about visas, weather, or customizing a private tour? Reach out anytime—we respond quickly!</p>
+                <div class="contact-item"><strong>Email:</strong> <a href="mailto:odmongi88@gmail.com">odmongi88@gmail.com</a></div>
+                <div class="contact-item"><strong>WhatsApp / Phone:</strong> <a href="https://wa.me/97689063468?text=" target="_blank">+976 8906 3468</a></div>
+                <div class="contact-item"><strong>Location:</strong> Ulaanbaatar, Mongolia</div>
+                
+                <div class="social-links">
+                    <a href="https://wa.me/97689063468?text=/97689063468?text=" target="_blank" class="social-btn wa">WhatsApp</a>
+                    <a href="https://facebook.com/Odmongitours" target="_blank" class="social-btn fb">Facebook</a>
+                    <a href="https://https://www.instagram.com/odmongitours" target="_blank" class="social-btn ig">Instagram</a>
+                </div>
+            </div>
+
+            <div>
+                <form action="https://formspree.io/f/mjywdwja" method="POST">
+                    <input type="text" name="Name" placeholder="Your Name" required>
+                    <input type="email" name="Email" placeholder="Your Email Address" required>
+                    <select name="Tour">
+                        <option value="General Inquiry">Select a Tour (Optional)</option>
+                        <option value="Ulaanbaatar City Tour 1 Day">Ulaanbaatar City Tour (1 Day)</option>
+                        <option value="Terelj 2 Days">Terelj National Park (2 Days)</option>
+                        <option value="Hustai 2 Days">Hustai National Park & Homestay (2 Days)</option>
+                        <option value="Gobi 6 Days">Classic Gobi Desert (6 Days)</option>
+                        <option value="Khangai 7 Days">Central Mongolia & Khangai (7 Days)</option>
+                        <option value="Altai 7 Days">Altai Tavan Bogd with Flights (7 Days)</option>
+                        <option value="Khuvsgul 12 Days">Khuvsgul Lake (12 Days)</option>
+                        <option value="Gobi & Khangai 12 Days">Gobi & Khangai Loop (12 Days)</option>
+                        <option value="Grand Tour 21 Days">Gobi, Khangai & Khuvsgul (21 Days)</option>
+                        <option value="Festival Tour">Festival / Birdwatching Tour</option>
+                    </select>
+                    <textarea name="Message" rows="4" placeholder="Tell us your travel dates, group size, or questions..." required></textarea>
+                    <button type="submit" class="btn" style="width: 100%;">Send Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div id="tourModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle" style="color: var(--primary); margin-bottom: 0.5rem;"></h2>
+            <p id="modalDuration" style="font-weight: 600; color: var(--accent); margin-bottom: 1rem;"></p>
+            <h4 style="margin-bottom: 0.3rem;">Highlights:</h4>
+            <p id="modalHighlights" style="color: var(--gray); margin-bottom: 1rem;"></p>
+            <h4 style="margin-bottom: 0.3rem;">Itinerary Overview:</h4>
+            <p id="modalItinerary" style="color: var(--dark); margin-bottom: 1.5rem; line-height: 1.6;"></p>
+            <a id="modalWaBtn" href="#" target="_blank" class="btn" style="width: 100%; text-align: center;">Ask Price & Book on WhatsApp</a>
+        </div>
+    </div>
+
+        <footer>
+        <p>&copy; 2026 OdMongi Tours (odmongitours.com). All rights reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+            <a href="legal.html#privacy" style="color: #cbd5e1; text-decoration: none;">Privacy Policy</a> &nbsp;|&nbsp; 
+            <a href="legal.html#terms" style="color: #cbd5e1; text-decoration: none;">Terms & Conditions</a>
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
