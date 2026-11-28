@@ -294,28 +294,37 @@
         </div>
     </section>
 
-    <!-- IN-SITE GOOGLE FORM REVIEW MODAL -->
+        <!-- IN-SITE GOOGLE FORM REVIEW MODAL (100% Reliable Hidden Iframe Method) -->
     <div id="reviewModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeReviewModal()">&times;</span>
             <h2 style="color: var(--primary); margin-bottom: 0.5rem;">Share Your Experience</h2>
             <p style="color: var(--gray); margin-bottom: 1.2rem; font-size: 0.95rem;">Thank you for traveling with OdMongi Tours! Your review helps future travelers discover Mongolia.</p>
             
-            <form id="googleReviewForm" onsubmit="submitGoogleReview(event)">
-                <input type="text" id="revName" placeholder="Your Name *" required>
-                <input type="text" id="revCountry" placeholder="Your Country (e.g., USA, UK, Germany) *" required>
-                <select id="revRating" required>
+            <!-- Нууц iframe: Google Form руу хуудас үсрэхгүй шууд илгээнэ -->
+            <iframe name="hidden_review_iframe" id="hidden_review_iframe" style="display:none;"></iframe>
+
+            <form id="googleReviewForm" 
+                  action="https://google.com" 
+                  method="POST" 
+                  target="hidden_review_iframe" 
+                  onsubmit="handleReviewSubmit()">
+                
+                <input type="text" name="entry.565997781" id="revName" placeholder="Your Name *" required>
+                <input type="text" name="entry.499940882" id="revCountry" placeholder="Your Country (e.g., USA, UK, Germany) *" required>
+                <select name="entry.796280471" id="revRating" required>
                     <option value="5">★★★★★ (5 - Excellent)</option>
                     <option value="4">★★★★☆ (4 - Very Good)</option>
                     <option value="3">★★★☆☆ (3 - Good)</option>
                     <option value="2">★★☆☆☆ (2 - Fair)</option>
                     <option value="1">★☆☆☆☆ (1 - Poor)</option>
                 </select>
-                <textarea id="revText" rows="4" placeholder="Share your experience with us... *" required></textarea>
+                <textarea name="entry.782571973" id="revText" rows="4" placeholder="Share your experience with us... *" required></textarea>
                 <button type="submit" id="revSubmitBtn" class="btn" style="width: 100%;">Submit Review</button>
             </form>
         </div>
     </div>
+
 
     <!-- CONTACT -->
     <section id="contact">

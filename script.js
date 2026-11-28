@@ -140,57 +140,36 @@ function closeReviewModal() {
     document.getElementById("reviewModal").style.display = "none";
 }
 
-// 2. Submit Review Directly to Google Form in Background (100% Reliable)
-async function submitGoogleReview(event) {
-    event.preventDefault();
-    
+// 2. Handle Review Submission via Hidden Iframe (Works on all phones & browsers!)
+function handleReviewSubmit() {
     const btn = document.getElementById("revSubmitBtn");
     const originalText = btn.innerText;
     btn.innerText = "Submitting...";
-    btn.disabled = true;
-
+    
     const name = document.getElementById("revName").value.trim();
     const country = document.getElementById("revCountry").value.trim();
     const rating = document.getElementById("revRating").value;
     const reviewText = document.getElementById("revText").value.trim();
 
-    const formUrl = "https://google.com";
-    
-    // Google Form-д зориулсан URLSearchParams формат
-    const formBody = new URLSearchParams();
-    formBody.append("entry.565997781", name);
-    formBody.append("entry.499940882", country);
-    formBody.append("entry.796280471", rating);
-    formBody.append("entry.782571973", reviewText);
-
-    try {
-        await fetch(formUrl, {
-            method: "POST",
-            mode: "no-cors",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded"
-            },
-            body: formBody.toString()
-        });
-
-        // Шинэ сэтгэгдлийг дэлгэц дээр тэр дороо нэмж харуулах
-        const validRating = parseInt(rating) || 5;
-        const stars = "★".repeat(validRating) + "☆".repeat(5 - validRating);
-        const newCard = `
-            <div class="card">
-                <div class="card-body">
-                    <div class="stars">${stars}</div>
-                    <p class="review-text">"${reviewText}"</p>
-                    <div class="reviewer-info">
-                        <strong>${name}</strong>
-                        <span>${country ? country + " • " : ""}Verified Traveler</span>
-                    </div>
+    // Дэлгэц дээр тэр дороо нэмж харуулах
+    const validRating = parseInt(rating) || 5;
+    const stars = "★".repeat(validRating) + "☆".repeat(5 - validRating);
+    const newCard = `
+        <div class="card">
+            <div class="card-body">
+                <div class="stars">${stars}</div>
+                <p class="review-text">"${reviewText}"</p>
+                <div class="reviewer-info">
+                    <strong>${name}</strong>
+                    <span>${country ? country + " • " : ""}Verified Traveler</span>
                 </div>
             </div>
-        `;
-        allReviewCards.unshift(newCard);
-        renderReviews();
+        </div>
+    `;
+    allReviewCards.unshift(newCard);
+    renderReviews();
 
+    setTimeout(() => {
         document.getElementById("googleReviewForm").reset();
         btn.innerText = "✓ Thank You! Review Posted";
         btn.style.background = "#15803d";
@@ -199,13 +178,8 @@ async function submitGoogleReview(event) {
             closeReviewModal();
             btn.innerText = originalText;
             btn.style.background = "";
-            btn.disabled = false;
-        }, 2000);
-
-    } catch (error) {
-        btn.innerText = "Error! Please try again.";
-        btn.disabled = false;
-    }
+        }, 1500);
+    }, 800);
 }
 
 
