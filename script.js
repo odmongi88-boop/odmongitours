@@ -347,6 +347,6 @@ document.querySelectorAll('form[action*="formspree.io"]').forEach(form => {
 
 const revForm = document.getElementById("googleReviewForm");
 if (revForm) {
-    revForm.action = "https://docs.google.com/forms/d/e/1FAIpQLSclKxOi4v2vw_OlUjAjmt1bdv6oPj39TSZLMFLMPnY8JxfD6Q/viewform?usp=header";
+    revForm.action = "https://docs.google.com/forms/d/e/1FAIpQLSclKxOi4v2vw_OlUjAjmt1bdv6oPj39TSZLMFLMPnY8JxfD6Q/formResponse";
 }
 
