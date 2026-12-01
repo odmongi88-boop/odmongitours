@@ -245,7 +245,7 @@ function goToReviewPage(page) {
     document.getElementById("reviews").scrollIntoView({ behavior: "smooth" });
 }
 
-// 5. Google Sheets-ээс сэтгэгдэл татах
+// 5. Google Sheets-ээс сэтгэгдэл татах (Баганын дугааруудыг зөв заасан хувилбар)
 async function loadGoogleSheetReviews() {
     renderReviews();
 
@@ -264,6 +264,7 @@ async function loadGoogleSheetReviews() {
                 if (!row.c) return;
                 const cells = row.c;
                 
+                // [0]=Timestamp, [1]=Name, [2]=Country, [3]=Rating, [4]=Review
                 const name = (cells[1] && cells[1].v) ? String(cells[1].v).trim() : "Guest Traveler";
                 const country = (cells[2] && cells[2].v) ? String(cells[2].v).trim() : "";
                 const ratingVal = (cells[3] && cells[3].v) ? parseInt(cells[3].v) : 5;
@@ -287,7 +288,7 @@ async function loadGoogleSheetReviews() {
             }
         }
     } catch (error) {
-        console.log("Waiting for online deployment to sync Google Sheets.");
+        console.log("Google Sheets sync error:", error);
     }
 }
 
