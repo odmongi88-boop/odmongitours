@@ -370,3 +370,24 @@ if (revForm) {
     revForm.action = "https://docs.google.com/forms/d/e/1FAIpQLSclKxOi4v2vw_OlUjAjmt1bdv6oPj39TSZLMFLMPnY8JxfD6Q/formResponse";
 }
 
+// Auto-select tour from URL (?book=...) & set min date to today
+document.addEventListener("DOMContentLoaded", () => {
+    const dateInput = document.getElementById("arrivalDateInput");
+    if (dateInput) {
+        const today = new Date().toISOString().split("T")[0];
+        dateInput.setAttribute("min", today);
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const bookTour = urlParams.get("book");
+    const dropdown = document.getElementById("tourSelectDropdown");
+    if (bookTour && dropdown) {
+        for (let opt of dropdown.options) {
+            if (opt.value.toLowerCase().includes(bookTour.toLowerCase().substring(0, 15))) {
+                opt.selected = true;
+                break;
+            }
+        }
+    }
+});
+

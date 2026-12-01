@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Tour Details | OdMongi Tours Mongolia</title>
+    <link rel="icon" type="image/webp" href="images/logo.webp">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.webp" alt="OdMongi Tours Logo">
+                <div class="logo-text">OdMongi<span>Tours</span></div>
+            </a>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="index.html#tours">Classic Tours</a>
+                <a href="index.html#festivals">Festivals</a>
+                <a href="about.html">About Us</a>
+                <a href="index.html#contact">Contact & Book</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Tour Hero Banner -->
+    <div id="tourBanner" class="tour-hero">
+        <div class="tour-hero-overlay"></div>
+        <div class="tour-hero-content">
+            <a href="index.html#tours" class="back-link">&#8592; Back to All Tours</a>
+            <span id="tourBadge" class="badge badge-fest">Tour Package</span>
+            <h1 id="tourTitle">Loading Tour...</h1>
+            <p id="tourSubtitle"></p>
+        </div>
+    </div>
+
+    <!-- Quick Facts Bar -->
+    <div class="quick-facts-wrapper">
+        <div class="quick-facts-grid">
+            <div class="fact-item">
+                <span class="fact-label">Duration</span>
+                <strong id="factDuration">-</strong>
+            </div>
+            <div class="fact-item">
+                <span class="fact-label">Activity Level</span>
+                <strong id="factActivity">-</strong>
+            </div>
+            <div class="fact-item">
+                <span class="fact-label">Accommodation</span>
+                <strong id="factAccommodation">-</strong>
+            </div>
+            <div class="fact-item">
+                <span class="fact-label">Best Season</span>
+                <strong id="factSeason">-</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Tour Content & Sticky Booking Sidebar -->
+    <section class="tour-detail-layout">
+        <!-- Left Column: Overview, Day-by-Day, Included/Excluded -->
+        <div class="tour-main-col">
+            <div class="tour-block">
+                <h2>Tour Overview & Highlights</h2>
+                <p id="tourOverview" class="overview-text"></p>
+                <div id="tourHighlightsList" class="highlights-grid"></div>
+            </div>
+
+            <div class="tour-block">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; flex-wrap: wrap; gap: 0.5rem;">
+                    <h2 style="margin-bottom: 0;">Day-by-Day Itinerary</h2>
+                    <button onclick="toggleAllDays()" class="card-btn-outline" style="padding: 0.4rem 0.9rem; border-radius: 6px; font-size: 0.85rem; cursor: pointer;">Expand / Collapse All</button>
+                </div>
+                <div id="itineraryAccordion" class="accordion"></div>
+            </div>
+
+            <div class="tour-block inc-exc-grid">
+                <div class="inc-box">
+                    <h3>✓ What's Included</h3>
+                    <ul id="includedList"></ul>
+                </div>
+                <div class="exc-box">
+                    <h3>✕ What's Not Included</h3>
+                    <ul id="excludedList"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Sticky Booking Card -->
+        <aside class="tour-sidebar">
+<div class="sidebar-price-box">
+    <span class="price-label">Tour Price</span>
+    <div id="sidebarPrice" class="sidebar-price">$350 / person</div>
+    <small style="color: var(--gray); font-size: 0.78rem;">*Per person (private group rates & custom options available)</small>
+</div>
+            
+<div class="booking-card">
+                <span class="badge">Private & Custom Group</span>
+                <h3>Plan This Trip</h3>
+                <p class="sidebar-note">Every tour can be customized to your travel dates, group size, and pace. Operated by our local team in Ulaanbaatar.</p>
+                
+                <div class="team-trust-box">
+                    <div><strong>✓ 100% Local Expertise:</strong> Led by ornithologist Tsasaa & 30-yr veteran driver Erka</div>
+                    <div><strong>✓ Flexible Payment:</strong> 30% deposit, 70% upon arrival</div>
+                </div>
+
+                <a id="sidebarWaBtn" href="https://wa.me" target="_blank" class="btn" style="width: 100%; text-align: center; background: #25D366; margin-bottom: 0.8rem;">Chat on WhatsApp</a>
+                <a href="index.html#contact" class="card-btn card-btn-outline" style="padding: 0.75rem;">Request Custom Quote</a>
+            </div>
+        </aside>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 OdMongi Tours (odmongitours.com). All rights reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+            <a href="legal.html#privacy" style="color: #cbd5e1; text-decoration: none;">Privacy Policy</a> &nbsp;|&nbsp; 
+            <a href="legal.html#terms" style="color: #cbd5e1; text-decoration: none;">Terms & Conditions</a>
+        </p>
+    </footer>
+
+    <script src="tours-data.js"></script>
+</body>
+</html>
