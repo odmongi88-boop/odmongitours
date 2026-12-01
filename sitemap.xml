@@ -1,69 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://odmongitours.com</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://odmongitours.com/</loc>
+    <lastmod>2026-12-02</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://odmongitours.comabout.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://odmongitours.com/about.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://odmongitours.comtour.html?id=ub1</loc>
+    <loc>https://odmongitours.com/tour.html?id=ub1</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://odmongitours.comtour.html?id=terelj</loc>
+    <loc>https://odmongitours.com/tour.html?id=terelj</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://odmongitours.comtour.html?id=hustai</loc>
+    <loc>https://odmongitours.com/tour.html?id=hustai</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://odmongitours.comtour.html?id=gobi6</loc>
+    <loc>https://odmongitours.com/tour.html?id=gobi6</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://odmongitours.comtour.html?id=khangai7</loc>
+    <loc>https://odmongitours.com/tour.html?id=khangai7</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://odmongitours.comtour.html?id=altai7</loc>
+    <loc>https://odmongitours.com/tour.html?id=altai7</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://odmongitours.comtour.html?id=khuvsgul12</loc>
+    <loc>https://odmongitours.com/tour.html?id=khuvsgul12</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://odmongitours.comtour.html?id=gobikhangai12</loc>
+    <loc>https://odmongitours.com/tour.html?id=gobikhangai12</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://odmongitours.comtour.html?id=grand21</loc>
+    <loc>https://odmongitours.com/tour.html?id=grand21</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://odmongitours.comtour.html?id=eagle</loc>
+    <loc>https://odmongitours.com/tour.html?id=eagle</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://odmongitours.comtour.html?id=naadam</loc>
+    <loc>https://odmongitours.com/tour.html?id=naadam</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://odmongitours.comtour.html?id=tsagaansar</loc>
+    <loc>https://odmongitours.com/tour.html?id=tsagaansar</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://odmongitours.comtour.html?id=crane</loc>
+    <loc>https://odmongitours.com/tour.html?id=crane</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://odmongitours.comlegal.html</loc>
+    <loc>https://odmongitours.com/legal.html</loc>
     <priority>0.3</priority>
   </url>
 </urlset>
