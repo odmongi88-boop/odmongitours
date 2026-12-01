@@ -140,7 +140,158 @@ function closeReviewModal() {
     document.getElementById("reviewModal").style.display = "none";
 }
 
-// 2. Handle Review Submission via Hidden Iframe (Works on all phones & browsers!)
+// 1. Өгөгдлийн сан (Объект хэлбэрээр хадгалснаар дундаж үнэлгээг яг таг тооцоолно)
+const defaultReviewsData = [
+    {
+        name: "Sarah & Mark Thompson",
+        country: "United Kingdom",
+        rating: 5,
+        text: "Traveling across the Gobi and Khangai with Tsasaa and Erka was the trip of a lifetime. Tsasaa's knowledge of birds and wildlife made every stop fascinating, and Erka navigated every off-road track effortlessly!"
+    },
+    {
+        name: "Lukas Weber",
+        country: "Germany",
+        rating: 5,
+        text: "Davana organized our entire itinerary seamlessly from start to finish. Staying with a nomadic family in Hustai National Park and seeing wild Takhi horses up close was truly unforgettable."
+    },
+    {
+        name: "Elena Rossi",
+        country: "Italy",
+        rating: 5,
+        text: "The Golden Eagle Festival in Altai was magical! Everything from domestic flights to warm Ger camps and meeting Kazakh eagle hunters was handled with genuine Mongolian hospitality."
+    }
+];
+
+const SHEET_ID = "1oqh94Etr91GElJkCqFUZW7r1OY1AF24iIui42LP5iE4";
+const SHEET_URL = `https://google.com{SHEET_ID}/gviz/tq?tqx=out:json&headers=1`;
+
+let allReviews = [...defaultReviewsData];
+let currentPage = 1;
+const REVIEWS_PER_PAGE = 6; // Нэг хуудсанд харагдах сэтгэгдлийн тоо (3 эсвэл 6 болгож болно)
+
+// 2. Дундаж үнэлгээ болон нийт тоог шинэчлэх функц
+function updateRatingSummary() {
+    const avgScoreEl = document.getElementById("avgScore");
+    const avgStarsEl = document.getElementById("avgStars");
+    const totalTextEl = document.getElementById("totalReviewsText");
+    if (!avgScoreEl || allReviews.length === 0) return;
+
+    const sum = allReviews.reduce((acc, item) => acc + item.rating, 0);
+    const avg = (sum / allReviews.length).toFixed(1);
+    const roundedStars = Math.round(sum / allReviews.length);
+
+    avgScoreEl.innerText = avg;
+    avgStarsEl.innerText = "★".repeat(roundedStars) + "☆".repeat(5 - roundedStars);
+    totalTextEl.innerText = `(Based on ${allReviews.length} verified review${allReviews.length > 1 ? 's' : ''})`;
+}
+
+// 3. Сэтгэгдлүүдийг хуудаслаж харуулах функц
+function renderReviews() {
+    const container = document.getElementById("reviewsContainer");
+    if (!container) return;
+
+    updateRatingSummary();
+
+    const startIndex = (currentPage - 1) * REVIEWS_PER_PAGE;
+    const endIndex = startIndex + REVIEWS_PER_PAGE;
+    const pageItems = allReviews.slice(startIndex, endIndex);
+
+    container.innerHTML = pageItems.map(rev => {
+        const stars = "★".repeat(rev.rating) + "☆".repeat(5 - rev.rating);
+        return `
+            <div class="card">
+                <div class="card-body">
+                    <div class="stars">${stars}</div>
+                    <p class="review-text">"${rev.text}"</p>
+                    <div class="reviewer-info">
+                        <strong>${rev.name}</strong>
+                        <span>${rev.country ? rev.country + " • " : ""}Verified Traveler</span>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    renderPagination();
+}
+
+// 4. Хуудасны дугаар (< 1 2 3 >) зурах функц
+function renderPagination() {
+    const paginationEl = document.getElementById("paginationControls");
+    if (!paginationEl) return;
+
+    const totalPages = Math.ceil(allReviews.length / REVIEWS_PER_PAGE);
+    if (totalPages <= 1) {
+        paginationEl.innerHTML = "";
+        return;
+    }
+
+    let buttonsHTML = `<button class="page-btn" onclick="goToReviewPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>&#10094; Prev</button>`;
+
+    for (let i = 1; i <= totalPages; i++) {
+        buttonsHTML += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goToReviewPage(${i})">${i}</button>`;
+    }
+
+    buttonsHTML += `<button class="page-btn" onclick="goToReviewPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>Next &#10095;</button>`;
+
+    paginationEl.innerHTML = buttonsHTML;
+}
+
+function goToReviewPage(page) {
+    const totalPages = Math.ceil(allReviews.length / REVIEWS_PER_PAGE);
+    if (page < 1 || page > totalPages) return;
+    currentPage = page;
+    renderReviews();
+    document.getElementById("reviews").scrollIntoView({ behavior: "smooth" });
+}
+
+// 5. Google Sheets-ээс сэтгэгдэл татах
+async function loadGoogleSheetReviews() {
+    renderReviews();
+
+    try {
+        const res = await fetch(SHEET_URL);
+        const text = await res.text();
+        
+        const jsonStart = text.indexOf('{');
+        const jsonEnd = text.lastIndexOf('}') + 1;
+        const json = JSON.parse(text.substring(jsonStart, jsonEnd));
+        const rows = json.table.rows;
+
+        if (rows && rows.length > 0) {
+            const sheetItems = [];
+            rows.slice().reverse().forEach(row => {
+                if (!row.c) return;
+                const cells = row.c;
+                
+                const name = (cells[1] && cells[1].v) ? String(cells[1].v).trim() : "Guest Traveler";
+                const country = (cells[2] && cells[2].v) ? String(cells[2].v).trim() : "";
+                const ratingVal = (cells[3] && cells[3].v) ? parseInt(cells[3].v) : 5;
+                const reviewText = (cells[4] && cells[4].v) ? String(cells[4].v).trim() : "";
+
+                if (reviewText === "Share your experience with us" || reviewText === "") return;
+
+                const validRating = isNaN(ratingVal) ? 5 : Math.min(Math.max(ratingVal, 1), 5);
+                sheetItems.push({
+                    name: name,
+                    country: country,
+                    rating: validRating,
+                    text: reviewText
+                });
+            });
+
+            if (sheetItems.length > 0) {
+                allReviews = [...sheetItems, ...defaultReviewsData];
+                currentPage = 1;
+                renderReviews();
+            }
+        }
+    } catch (error) {
+        console.log("Waiting for online deployment to sync Google Sheets.");
+    }
+}
+
+// 6. Шинэ сэтгэгдэл илгээх үед шууд эхний хуудсанд нэмж дундаж одыг шинэчлэх
 function handleReviewSubmit() {
     const btn = document.getElementById("revSubmitBtn");
     const originalText = btn.innerText;
@@ -148,25 +299,17 @@ function handleReviewSubmit() {
     
     const name = document.getElementById("revName").value.trim();
     const country = document.getElementById("revCountry").value.trim();
-    const rating = document.getElementById("revRating").value;
+    const rating = parseInt(document.getElementById("revRating").value) || 5;
     const reviewText = document.getElementById("revText").value.trim();
 
-    // Дэлгэц дээр тэр дороо нэмж харуулах
-    const validRating = parseInt(rating) || 5;
-    const stars = "★".repeat(validRating) + "☆".repeat(5 - validRating);
-    const newCard = `
-        <div class="card">
-            <div class="card-body">
-                <div class="stars">${stars}</div>
-                <p class="review-text">"${reviewText}"</p>
-                <div class="reviewer-info">
-                    <strong>${name}</strong>
-                    <span>${country ? country + " • " : ""}Verified Traveler</span>
-                </div>
-            </div>
-        </div>
-    `;
-    allReviewCards.unshift(newCard);
+    allReviews.unshift({
+        name: name,
+        country: country,
+        rating: rating,
+        text: reviewText
+    });
+
+    currentPage = 1;
     renderReviews();
 
     setTimeout(() => {
@@ -182,132 +325,8 @@ function handleReviewSubmit() {
     }, 800);
 }
 
-
-// 3. Default 3 Sample Reviews + Auto-Load from Google Sheets
-const defaultReviews = [
-    `
-    <div class="card">
-        <div class="card-body">
-            <div class="stars">★★★★★</div>
-            <p class="review-text">"Traveling across the Gobi and Khangai with Tsasaa and Erka was the trip of a lifetime. Tsasaa's knowledge of birds and wildlife made every stop fascinating, and Erka navigated every off-road track effortlessly!"</p>
-            <div class="reviewer-info">
-                <strong>Sarah & Mark Thompson</strong>
-                <span>United Kingdom • Verified Traveler</span>
-            </div>
-        </div>
-    </div>
-    `,
-    `
-    <div class="card">
-        <div class="card-body">
-            <div class="stars">★★★★★</div>
-            <p class="review-text">"Davana organized our entire itinerary seamlessly from start to finish. Staying with a nomadic family in Hustai National Park and seeing wild Takhi horses up close was truly unforgettable."</p>
-            <div class="reviewer-info">
-                <strong>Lukas Weber</strong>
-                <span>Germany • Verified Traveler</span>
-            </div>
-        </div>
-    </div>
-    `,
-    `
-    <div class="card">
-        <div class="card-body">
-            <div class="stars">★★★★★</div>
-            <p class="review-text">"The Golden Eagle Festival in Altai was magical! Everything from domestic flights to warm Ger camps and meeting Kazakh eagle hunters was handled with genuine Mongolian hospitality."</p>
-            <div class="reviewer-info">
-                <strong>Elena Rossi</strong>
-                <span>Italy • Verified Traveler</span>
-            </div>
-        </div>
-    </div>
-    `
-];
-
-const SHEET_ID = "1oqh94Etr91GElJkCqFUZW7r1OY1AF24iIui42LP5iE4";
-const SHEET_URL = "https://docs.google.com/spreadsheets/d/1oqh94Etr91GElJkCqFUZW7r1OY1AF24iIui42LP5iE4/gviz/tq?tqx=out:json&headers=1";
-
-let allReviewCards = [...defaultReviews];
-let visibleCount = 3;
-
-async function loadGoogleSheetReviews() {
-    const container = document.getElementById("reviewsContainer");
-    if (!container) return;
-
-    renderReviews();
-
-    try {
-        const res = await fetch(SHEET_URL);
-        const text = await res.text();
-        
-        const jsonStart = text.indexOf('{');
-        const jsonEnd = text.lastIndexOf('}') + 1;
-        const json = JSON.parse(text.substring(jsonStart, jsonEnd));
-        const rows = json.table.rows;
-
-                if (rows && rows.length > 0) {
-            const sheetCards = [];
-            rows.slice().reverse().forEach(row => {
-                if (!row.c) return;
-                const cells = row.c;
-                
-                // Баганын дугааруудыг яг зааж өгөх: [1]=Name, [2]=Country, [3]=Rating, [4]=Review
-                const name = (cells[1] && cells[1].v) ? cells[1].v : "Guest Traveler";
-                const country = (cells[2] && cells[2].v) ? cells[2].v : "";
-                const ratingVal = (cells[3] && cells[3].v) ? parseInt(cells[3].v) : 5;
-                const reviewText = (cells[4] && cells[4].v) ? String(cells[4].v) : "";
-
-                if (reviewText === "Share your experience with us" || reviewText.trim() === "") return;
-
-                const validRating = isNaN(ratingVal) ? 5 : Math.min(Math.max(ratingVal, 1), 5);
-                const stars = "★".repeat(validRating) + "☆".repeat(5 - validRating);
-
-                sheetCards.push(`
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="stars">${stars}</div>
-                            <p class="review-text">"${reviewText}"</p>
-                            <div class="reviewer-info">
-                                <strong>${name}</strong>
-                                <span>${country ? country + " • " : ""}Verified Traveler</span>
-                            </div>
-                        </div>
-                    </div>
-                `);
-            });
-
-            if (sheetCards.length > 0) {
-                allReviewCards = [...sheetCards, ...defaultReviews];
-                renderReviews();
-            }
-        }
-
-    } catch (error) {
-        console.log("Waiting for online deployment to sync Google Sheets.");
-    }
-}
-
-function renderReviews() {
-    const container = document.getElementById("reviewsContainer");
-    const showMoreBtn = document.getElementById("showMoreReviewsBtn");
-    
-    container.innerHTML = allReviewCards.slice(0, visibleCount).join("");
-
-    if (showMoreBtn) {
-        if (visibleCount >= allReviewCards.length) {
-            showMoreBtn.style.display = "none";
-        } else {
-            showMoreBtn.style.display = "inline-block";
-            showMoreBtn.innerText = `Show More Reviews (${allReviewCards.length - visibleCount} more)`;
-        }
-    }
-}
-
-function showMoreReviews() {
-    visibleCount += 3;
-    renderReviews();
-}
-
 document.addEventListener("DOMContentLoaded", loadGoogleSheetReviews);
+
 
 // Formspree AJAX Submission (Захиалгын формыг Formspree рүү үсрэхгүй илгээх)
 document.querySelectorAll('form[action*="formspree.io"]').forEach(form => {
